@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TALVA | Professional Photography Portfolio</title>
+    <meta name="description" content="Portfolio nhiếp ảnh chuyên nghiệp của TALVA. Chuyên về phong cảnh, đường phố và nghệ thuật thị giác. Based in Germany.">
+    <meta property="og:title" content="TALVA | Photography Portfolio">
+    <meta property="og:description" content="Khám phá thế giới qua ống kính của TALVA.">
+    <meta property="og:image" content="images/anh-bia.jpg"> <meta property="og:url" content="LINK_WEBSITE_CUA_BAN">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="preloader">
+        <div class="loader-logo">TALVA</div>
+    </div>
+
+    <header>
+        <div class="logo">TALVA</div>
+        <nav>
+            <a href="#" class="nav-link active" onclick="switchTab('blog', event)">Portfolio</a>
+            <a href="#" class="nav-link" onclick="switchTab('uber-uns', event)">About</a>
+            <a href="#" class="nav-link" onclick="switchTab('kontakt', event)">Contact</a>
+        </nav>
+        <div class="header-actions">
+            <button id="theme-toggle" title="Chuyển chế độ Sáng/Tối">
+                <i class="fas fa-moon"></i>
+            </button>
+            <a href="#" target="_blank" class="social-link"><i class="fab fa-instagram"></i></a>
+        </div>
+    </header>
+
+    <main>
+        <section id="blog" class="tab-content active">
+            <div class="hero-cover">
+                <div class="hero-text fade-in-element">
+                    <h1>Visual Stories & Fine Art</h1>
+                    <p class="travel-status"><i class="fas fa-map-marker-alt"></i> Currently in Germany. Available for projects worldwide.</p>
+                </div>
+            </div>
+
+            <div id="albums-view" class="fade-in-element">
+                <div class="section-header">
+                    <h2 class="section-title">Selected Collections</h2>
+                    <div class="filters">
+                        <button class="filter-btn active" onclick="filterAlbums('all')">All</button>
+                        <button class="filter-btn" onclick="filterAlbums('landscape')">Landscape</button>
+                        <button class="filter-btn" onclick="filterAlbums('street')">Street</button>
+                        <button class="filter-btn" onclick="filterAlbums('art')">Fine Art</button>
+                    </div>
+                </div>
+                
+                <div class="album-grid" id="album-container">
+                    </div>
+            </div>
+
+            <div id="photos-view" style="display: none;">
+                <div class="photos-header">
+                    <button class="back-btn" onclick="backToAlbums()">
+                        <i class="fas fa-arrow-left"></i> Back to Collections
+                    </button>
+                    <h2 id="current-album-title">Album Title</h2>
+                </div>
+                <div class="gallery" id="photo-gallery">
+                    </div>
+            </div>
+        </section>
+
+        <section id="uber-uns" class="tab-content text-section fade-in-element">
+            <h2>The Photographer</h2>
+            <p class="bio-intro">Xin chào, tôi là TALVA. Nhiếp ảnh với tôi không chỉ là việc bấm máy, mà là cách tôi kể lại những câu chuyện của ánh sáng và cảm xúc.</p>
+            <p>[Phần tiểu sử chi tiết của bạn sẽ được viết ở đây...]</p>
+            <img src="images/signature.png" alt="Signature" class="about-signature">
+        </section>
+
+        <section id="kontakt" class="tab-content text-section fade-in-element">
+            <h2>Get In Touch</h2>
+            <div class="contact-info">
+                <p><i class="fas fa-envelope"></i> thanhwilliam0204@gmail.com</p>
+                <p><i class="fas fa-phone"></i> +49 155 6568 2738</p>
+                <p class="availability-note">Open for collaborations and freelance inquiries.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                TALVA<br>Photography
+                <img src="images/signature.png" alt="Signature" class="footer-signature">
+            </div>
+            <div class="footer-links">
+                <a href="impressum.html" target="_blank">Impressum (Legal Notice)</a>
+                <a href="datenschutz.html" target="_blank">Datenschutzerklärung (Privacy)</a>
+            </div>
+            <div class="copyright">
+                &copy; 2026 TALVA. All Rights Reserved.<br>
+                Images are protected by copyright. No usage without permission.
+            </div>
+        </div>
+    </footer>
+
+    <div id="image-modal" class="modal">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <div class="modal-content-wrapper">
+            <div class="modal-image-container">
+                <img id="modal-img" src="" alt="Photo">
+                <img src="images/signature.png" class="modal-watermark" alt="Watermark">
+            </div>
+            <div class="modal-info-sidebar">
+                <h3 id="modal-title">Tiêu đề</h3>
+                <p id="modal-desc">Nội dung...</p>
+                
+                <div class="exif-data">
+                    <h4><i class="fas fa-camera"></i> EXIF Info</h4>
+                    <ul id="modal-exif">
+                        </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

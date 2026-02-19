@@ -1,0 +1,210 @@
+/* --- CẤU HÌNH MÀU SẮC (DARK/LIGHT THEME) --- */
+:root {
+    --bg-color: #ffffff;
+    --text-color: #1a1a1a;
+    --text-light: #666666;
+    --accent-color: #000000;
+    --header-bg: rgba(255, 255, 255, 0.95);
+    --modal-bg: rgba(255, 255, 255, 0.98);
+    --border-color: #eeeeee;
+}
+
+[data-theme="dark"] {
+    --bg-color: #121212;
+    --text-color: #e0e0e0;
+    --text-light: #a0a0a0;
+    --accent-color: #ffffff;
+    --header-bg: rgba(18, 18, 18, 0.95);
+    --modal-bg: rgba(18, 18, 18, 0.98);
+    --border-color: #333333;
+}
+
+/* Reset & Base Styles */
+* { margin: 0; padding: 0; box-sizing: border-box;}
+body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow-x: hidden;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* --- PRELOADER --- */
+#preloader {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: var(--bg-color); z-index: 9999;
+    display: flex; justify-content: center; align-items: center;
+    transition: opacity 0.5s ease, visibility 0.5s;
+}
+.loader-logo {
+    font-size: 2rem; font-weight: bold; letter-spacing: 2px;
+    animation: pulse 1.5s infinite ease-in-out;
+}
+@keyframes pulse { 0% { opacity: 0.5; transform: scale(0.95); } 50% { opacity: 1; transform: scale(1); } 100% { opacity: 0.5; transform: scale(0.95); } }
+
+/* --- HEADER --- */
+header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 40px; position: fixed; top: 0; width: 100%;
+    background-color: var(--header-bg); border-bottom: 1px solid var(--border-color); z-index: 100;
+}
+.logo { font-size: 24px; font-weight: 700; letter-spacing: 1px; }
+nav a {
+    text-decoration: none; color: var(--text-light); margin: 0 15px; font-size: 13px;
+    text-transform: uppercase; letter-spacing: 1px; transition: 0.3s;
+}
+nav a:hover, nav a.active { color: var(--text-color); }
+.header-actions { display: flex; align-items: center; gap: 20px; }
+#theme-toggle { background: none; border: none; color: var(--text-color); font-size: 1.2rem; }
+.social-link { color: var(--text-color); font-size: 1.2rem; text-decoration: none; }
+main { padding-top: 80px; min-height: 100vh; }
+
+/* --- HERO & PARALLAX --- */
+.hero-cover {
+    height: 70vh; background-image: url('images/anh-bia.jpg');
+    background-attachment: fixed; background-position: center; background-size: cover;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; margin-bottom: 60px;
+}
+.hero-cover::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.3); }
+.hero-text { position: relative; color: white; text-align: center; z-index: 10; }
+.hero-text h1 { font-size: 3.5rem; font-weight: 300; letter-spacing: 2px; margin-bottom: 15px; }
+.travel-status { font-size: 1.1rem; opacity: 0.9; font-weight: 300; }
+
+/* --- FILTERS & ALBUMS --- */
+.section-header {
+    display: flex; justify-content: space-between; align-items: center;
+    max-width: 1200px; margin: 0 auto 40px auto; padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+.section-title { font-size: 1.5rem; font-weight: 400; text-transform: uppercase; letter-spacing: 1px; }
+.filters { display: flex; gap: 15px; }
+.filter-btn {
+    background: none; border: none; color: var(--text-light);
+    font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;
+    padding-bottom: 5px; border-bottom: 2px solid transparent; transition: 0.3s;
+}
+.filter-btn:hover, .filter-btn.active { color: var(--text-color); border-color: var(--text-color); }
+
+#albums-view, #photos-view { padding: 0 40px 50px; }
+.album-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 30px; max-width: 1200px; margin: 0 auto;
+}
+.album-card { cursor: none; position: relative; aspect-ratio: 3/2; overflow: hidden; }
+.album-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+.album-card:hover img { transform: scale(1.03); }
+.album-info {
+    position: absolute; bottom: 0; left: 0; width: 100%; padding: 25px;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); color: white;
+}
+.album-info h3 { font-size: 1.3rem; font-weight: 400; margin-bottom: 8px; }
+.album-info p { font-size: 0.85rem; opacity: 0.8; text-transform: uppercase; letter-spacing: 1px; }
+
+/* --- PHOTOS & GALLERY --- */
+.photos-header {
+    max-width: 1200px; margin: 0 auto 30px; display: flex;
+    align-items: center; gap: 20px;
+}
+.back-btn {
+    background: none; border: none; color: var(--text-color);
+    font-size: 1rem; display: flex; align-items: center; gap: 10px;
+}
+.gallery { column-count: 3; column-gap: 20px; max-width: 1200px; margin: 0 auto; }
+.photo-item { margin-bottom: 20px; break-inside: avoid; }
+.photo-item img {
+    width: 100%; display: block; transition: opacity 0.3s;
+    /* CHỐNG CLICK CHUỘT PHẢI LƯU ẢNH */
+    pointer-events: none; 
+}
+.photo-item:hover img { opacity: 0.9; }
+
+/* --- MODAL PRO --- */
+.modal {
+    display: none; position: fixed; z-index: 2000; left: 0; top: 0;
+    width: 100%; height: 100%; background-color: var(--modal-bg);
+    backdrop-filter: blur(10px); /* Hiệu ứng mờ nền hiện đại */
+}
+.modal-content-wrapper {
+    display: flex; height: 90vh; width: 90vw; margin: 5vh auto;
+    background: var(--bg-color); box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+}
+.modal-image-container {
+    flex: 3; background: #000; display: flex; align-items: center;
+    justify-content: center; position: relative; overflow: hidden;
+}
+.modal-image-container img#modal-img {
+    max-width: 100%; max-height: 100%; object-fit: contain;
+    /* Chống click chuột phải trong modal */
+    pointer-events: none;
+}
+.modal-watermark {
+    position: absolute; bottom: 20px; right: 20px; width: 120px;
+    opacity: 0.5; pointer-events: none;
+    /* Nếu ảnh chữ ký chưa tách nền đen, dùng dòng này để đảo màu */
+    /* filter: invert(1); mix-blend-mode: screen; */ 
+}
+.modal-info-sidebar {
+    flex: 1; padding: 40px; overflow-y: auto; border-left: 1px solid var(--border-color);
+    display: flex; flex-direction: column;
+}
+.close-btn {
+    position: absolute; top: 20px; right: 30px; font-size: 40px;
+    color: var(--text-color); z-index: 2001;
+}
+.modal-info-sidebar h3 { font-size: 1.8rem; font-weight: 300; margin-bottom: 20px; }
+.modal-info-sidebar p { font-size: 1rem; line-height: 1.7; color: var(--text-light); margin-bottom: 40px; }
+.exif-data h4 { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
+.exif-data ul { list-style: none; }
+.exif-data li { font-size: 0.9rem; color: var(--text-light); margin-bottom: 8px; display: flex; justify-content: space-between; }
+.exif-label { font-weight: 600; color: var(--text-color); }
+
+/* --- FOOTER & LEGAL --- */
+footer {
+    background-color: var(--bg-color); border-top: 1px solid var(--border-color);
+    padding: 80px 40px; margin-top: 100px;
+}
+.footer-content {
+    max-width: 1200px; margin: 0 auto; display: flex;
+    justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 40px;
+}
+.footer-logo { font-size: 1.5rem; font-weight: 700; letter-spacing: 1px; }
+.footer-signature { display: block; width: 150px; margin-top: 20px; opacity: 0.8; }
+/* Nếu ảnh chữ ký chưa tách nền đen, dùng dòng này */
+/* [data-theme="dark"] .footer-signature, [data-theme="dark"] .about-signature { filter: invert(1); } */
+
+.footer-links { display: flex; flex-direction: column; gap: 10px; }
+.footer-links a { text-decoration: none; color: var(--text-light); font-size: 0.9rem; transition: 0.3s; }
+.footer-links a:hover { color: var(--text-color); }
+.copyright { font-size: 0.85rem; color: var(--text-light); line-height: 1.6; text-align: right; }
+
+/* --- OTHER SECTIONS --- */
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+.text-section { max-width: 800px; margin: 0 auto; text-align: center; padding: 100px 20px; }
+.text-section h2 { font-size: 2.5rem; font-weight: 300; margin-bottom: 40px; }
+.bio-intro { font-size: 1.2rem; color: var(--text-color); margin-bottom: 30px; }
+.about-signature { width: 200px; margin-top: 40px; }
+.contact-info p { font-size: 1.1rem; margin: 15px 0; color: var(--text-light); }
+.contact-info i { margin-right: 10px; color: var(--text-color); }
+.availability-note { margin-top: 30px!important; font-style: italic; color: var(--text-color)!important; }
+
+/* Animation & Responsive */
+.fade-in-element { opacity: 0; transform: translateY(30px); transition: 0.8s ease-out; }
+.fade-in-element.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 900px) {
+    .gallery { column-count: 2; }
+    .modal-content-wrapper { flex-direction: column; height: auto; max-height: 90vh; }
+    .modal-image-container { height: 50vh; }
+    .modal-info-sidebar { height: auto; padding: 30px; }
+    .section-header { flex-direction: column; gap: 20px; align-items: flex-start; }
+}
+@media (max-width: 600px) {
+    .gallery, .album-grid { column-count: 1; }
+    header { padding: 15px 20px; }
+    .logo { font-size: 20px; } nav a { margin: 0 8px; font-size: 11px; }
+    .hero-text h1 { font-size: 2rem; }
+    .footer-content { flex-direction: column; text-align: center; align-items: center; }
+    .copyright { text-align: center; }
+}
